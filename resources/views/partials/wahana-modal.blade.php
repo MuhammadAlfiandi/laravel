@@ -1,4 +1,4 @@
-<!-- Modal Detail Wahana -->
+<!-- Modal Detail Lahan Praktik -->
   <div id="wahana-modal" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-on-surface/50" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="bg-light-surface rounded-xl border border-light-outline-variant max-w-lg w-full p-gutter-lg md:p-gutter-xl shadow-lg flex flex-col gap-gutter-md">
       <div class="flex items-start justify-between gap-gutter-md">
@@ -7,7 +7,7 @@
           <h3 id="modal-title" class="font-headline text-headline-md text-light-on-surface"></h3>
           <p id="modal-lokasi" class="font-body text-body-md text-light-on-surface-variant"></p>
         </div>
-        <button type="button" onclick="closeWahanaModal()" aria-label="Tutup detail wahana" class="w-9 h-9 rounded-md border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low">
+        <button type="button" onclick="closeWahanaModal()" aria-label="Tutup detail lahan praktik" class="w-9 h-9 rounded-md border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
         </button>
       </div>

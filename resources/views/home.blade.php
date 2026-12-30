@@ -341,7 +341,7 @@
                     data-alamat="{{ $site->address }}"
                     onclick="openWahanaModal(this.dataset.nama, this.dataset.prodi, this.dataset.jenis, this.dataset.kota, this.dataset.kuota, this.dataset.periode, this.dataset.ci, this.dataset.alamat)"
                     class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">
-                    <span data-design-text-token="label-lg">Detail Wahana</span>
+                    <span data-design-text-token="label-lg">Detail Lahan Praktik</span>
                   </button>
                 </footer>
               </article>
