@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\PracticeSiteController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
@@ -24,4 +25,11 @@ Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth')->
 // Admin
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Lahan Praktik (CRUD)
+    Route::get('/practice-sites/create', [PracticeSiteController::class, 'create'])->name('practice-sites.create');
+    Route::post('/practice-sites', [PracticeSiteController::class, 'store'])->name('practice-sites.store');
+    Route::get('/practice-sites/{practiceSite}/edit', [PracticeSiteController::class, 'edit'])->name('practice-sites.edit');
+    Route::put('/practice-sites/{practiceSite}', [PracticeSiteController::class, 'update'])->name('practice-sites.update');
+    Route::delete('/practice-sites/{practiceSite}', [PracticeSiteController::class, 'destroy'])->name('practice-sites.destroy');
 });

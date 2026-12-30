@@ -19,6 +19,10 @@
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
           <span data-design-text-token="label-lg">Lihat Tampilan Lahan Praktik</span>
         </a>
+        <a href="{{ route('admin.practice-sites.create') }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Tambah Lahan Praktik</span>
+        </a>
       </div>
     </div>
   </div>
@@ -74,6 +78,28 @@
       </div>
     </div>
 
+    @if (session('status'))
+      <div class="mb-6 rounded-md border border-light-outline-variant bg-light-primary-container px-4 py-3 text-light-on-primary-container" role="status">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-[20px] mt-0.5" aria-hidden="true">check_circle</span>
+          <p class="font-body text-body-md" data-design-text-token="body-md">{{ session('status') }}</p>
+        </div>
+      </div>
+    @endif
+
+    @if ($errors->any())
+      <div class="mb-6 rounded-md border border-light-error/20 bg-light-error-container px-4 py-3 text-light-on-error-container" role="alert">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-[20px] mt-0.5" aria-hidden="true">error</span>
+          <div class="font-body text-body-md" data-design-text-token="body-md">
+            @foreach ($errors->all() as $error)
+              <p>{{ $error }}</p>
+            @endforeach
+          </div>
+        </div>
+      </div>
+    @endif
+
     @if (!empty($dbWarning))
       <div class="mb-6 rounded-md border border-light-tertiary/20 bg-light-tertiary-container px-4 py-3 text-light-on-tertiary-container" role="alert">
         <div class="flex items-start gap-3">
@@ -104,6 +130,7 @@
               <th class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wide">Kuota</th>
               <th class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wide">Periode</th>
               <th class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wide">Status</th>
+              <th class="px-gutter-lg py-3 font-label text-label-sm text-light-on-surface-variant uppercase tracking-wide text-right">Aksi</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-light-outline-variant">
@@ -121,10 +148,26 @@
                 <td class="px-gutter-lg py-4">
                   <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">{{ $site->mou_status }}</span>
                 </td>
+                <td class="px-gutter-lg py-4">
+                  <div class="flex items-center justify-end gap-2">
+                    <a href="{{ route('admin.practice-sites.edit', $site) }}" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-md bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-sm hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change" aria-label="Edit {{ $site->name }}">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                      <span>Edit</span>
+                    </a>
+                    <form method="POST" action="{{ route('admin.practice-sites.destroy', $site) }}" onsubmit="return confirm(@js('Hapus lahan praktik '.$site->name.'? Tindakan ini tidak dapat dibatalkan.'));">
+                      @csrf
+                      @method('DELETE')
+                      <button type="submit" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-md bg-light-error-container text-light-on-error-container border border-light-error/20 font-label text-label-sm hover:opacity-90 transition-colors duration-state-change ease-state-change" aria-label="Hapus {{ $site->name }}">
+                        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                        <span>Hapus</span>
+                      </button>
+                    </form>
+                  </div>
+                </td>
               </tr>
             @empty
               <tr>
-                <td colspan="7" class="px-gutter-lg py-10 text-center">
+                <td colspan="8" class="px-gutter-lg py-10 text-center">
                   <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Belum ada data lahan praktik.</p>
                   <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Jalankan migration dan seeder untuk mengisi data awal.</p>
                 </td>
