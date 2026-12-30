@@ -11,7 +11,7 @@
         <p class="font-label text-label-sm text-light-primary tracking-wide uppercase mb-2" data-design-text-token="label-sm">Portal Admin</p>
         <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Dashboard Admin</h1>
         <p class="font-body text-body-lg text-light-on-surface-variant mt-2" data-design-text-token="body-lg">
-          Selamat datang, <span class="font-semibold text-light-on-surface">{{ Auth::user()->name }}</span>. Kelola informasi lahan praktik STIKES Nusantara Medika.
+          Selamat datang, <span class="font-semibold text-light-on-surface">{{ optional(Auth::user())->name ?? 'Admin' }}</span>. Kelola informasi lahan praktik STIKES Nusantara Medika.
         </p>
       </div>
       <div class="flex items-center gap-gutter-sm">
