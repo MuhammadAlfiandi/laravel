@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PracticeSite;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -11,8 +12,8 @@ class HomeController extends Controller
      */
     public function index(): View
     {
-        // Data wahana/lahan praktik dapat dipindahkan ke database (model Wahana).
-        // Untuk saat ini data dikelola di sisi front-end (JS) sesuai desain awal.
-        return view('home');
+        $practiceSites = PracticeSite::orderBy('id')->get();
+
+        return view('home', compact('practiceSites'));
     }
 }

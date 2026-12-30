@@ -244,7 +244,7 @@
               </p>
             </div>
             <div class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
-              Menampilkan <span id="wahana-count">6</span> wahana aktif
+               Menampilkan <span id="wahana-count">{{ $practiceSites->count() }}</span> wahana aktif
             </div>
           </div>
 
@@ -290,236 +290,65 @@
 
           <!-- Grid Kartu Lahan Praktik -->
           <div id="wahana-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
-            <!-- Kartu 1 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-prodi="Profesi Ners" data-jenis="Rumah Sakit" data-search="rsud dr. soetomo surabaya" class="wahana-card h-full bg-light-surface rounded-xl border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
-              <div class="flex flex-col gap-gutter-md">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Profesi Ners</span>
-                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-aktif" aria-hidden="true"></span>
-                    <span data-design-text-token="label-sm">MoU Aktif</span>
-                  </span>
+            @foreach ($practiceSites as $site)
+              <article
+                data-component-id="card-action"
+                data-component-type="card"
+                data-component-variant="action"
+                data-prodi="{{ $site->study_program }}"
+                data-jenis="{{ $site->facility_type }}"
+                data-search="{{ strtolower(trim($site->name . ' ' . $site->city . ' ' . $site->facility_type . ' ' . $site->search_keywords)) }}"
+                class="wahana-card h-full bg-light-surface rounded-xl border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">{{ $site->study_program }}</span>
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
+                      <span class="w-2 h-2 rounded-full bg-emerald-aktif" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">{{ $site->mou_status }}</span>
+                    </span>
+                  </div>
+
+                  <header class="flex flex-col gap-1">
+                    <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">{{ $site->name }}</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant inline-flex items-center gap-1" data-design-text-token="body-md">
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+                      <span>{{ $site->city }} · {{ $site->facility_type }}</span>
+                    </p>
+                  </header>
+
+                  <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+                    <div class="flex flex-col">
+                      <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kuota Mahasiswa</dt>
+                      <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">{{ $site->quota }} Mahasiswa</dd>
+                    </div>
+                    <div class="flex flex-col">
+                      <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Periode Praktik</dt>
+                      <dd class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">{{ $site->period_short }}</dd>
+                    </div>
+                  </dl>
                 </div>
 
-                <header class="flex flex-col gap-1">
-                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">RSUD Dr. Soetomo</h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant inline-flex items-center gap-1" data-design-text-token="body-md">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
-                    <span>Kota Surabaya · Rumah Sakit</span>
-                  </p>
-                </header>
-
-                <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
-                  <div class="flex flex-col">
-                    <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kuota Mahasiswa</dt>
-                    <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">24 Mahasiswa</dd>
-                  </div>
-                  <div class="flex flex-col">
-                    <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Periode Praktik</dt>
-                    <dd class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Feb – Mei 2026</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <footer class="pt-gutter-sm border-t border-light-outline-variant">
-                <button type="button" onclick="openWahanaModal(&#39;RSUD Dr. Soetomo&#39;, &#39;Profesi Ners&#39;, &#39;Rumah Sakit&#39;, &#39;Kota Surabaya&#39;, &#39;24 Mahasiswa&#39;, &#39;Februari – Mei 2026&#39;, &#39;Ns. Hendra Wijaya, S.Kep., M.Kep. (0812-3450-8812)&#39;, &#39;Jl. Mayjen Prof. Dr. Moestopo No. 6-8, Surabaya&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-lg">Detail Wahana</span>
-                </button>
-              </footer>
-            </article>
-
-            <!-- Kartu 2 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-prodi="S1 Keperawatan" data-jenis="Rumah Sakit" data-search="rsud dr. saiful anwar malang" class="wahana-card h-full bg-light-surface rounded-xl border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
-              <div class="flex flex-col gap-gutter-md">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">S1 Keperawatan</span>
-                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-aktif" aria-hidden="true"></span>
-                    <span data-design-text-token="label-sm">MoU Aktif</span>
-                  </span>
-                </div>
-
-                <header class="flex flex-col gap-1">
-                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">RSUD Dr. Saiful Anwar</h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant inline-flex items-center gap-1" data-design-text-token="body-md">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
-                    <span>Kota Malang · Rumah Sakit</span>
-                  </p>
-                </header>
-
-                <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
-                  <div class="flex flex-col">
-                    <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kuota Mahasiswa</dt>
-                    <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">18 Mahasiswa</dd>
-                  </div>
-                  <div class="flex flex-col">
-                    <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Periode Praktik</dt>
-                    <dd class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Mar – Jun 2026</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <footer class="pt-gutter-sm border-t border-light-outline-variant">
-                <button type="button" onclick="openWahanaModal(&#39;RSUD Dr. Saiful Anwar&#39;, &#39;S1 Keperawatan&#39;, &#39;Rumah Sakit&#39;, &#39;Kota Malang&#39;, &#39;18 Mahasiswa&#39;, &#39;Maret – Juni 2026&#39;, &#39;Ns. Dwi Astuti, S.Kep., M.Kes. (0813-5521-4409)&#39;, &#39;Jl. Jaksa Agung Suprapto No. 2, Malang&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-lg">Detail Wahana</span>
-                </button>
-              </footer>
-            </article>
-
-            <!-- Kartu 3 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-prodi="D3 Kebidanan" data-jenis="Puskesmas" data-search="puskesmas dinoyo malang" class="wahana-card h-full bg-light-surface rounded-xl border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
-              <div class="flex flex-col gap-gutter-md">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">D3 Kebidanan</span>
-                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-aktif" aria-hidden="true"></span>
-                    <span data-design-text-token="label-sm">MoU Aktif</span>
-                  </span>
-                </div>
-
-                <header class="flex flex-col gap-1">
-                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Puskesmas Dinoyo</h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant inline-flex items-center gap-1" data-design-text-token="body-md">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
-                    <span>Kota Malang · Puskesmas</span>
-                  </p>
-                </header>
-
-                <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
-                  <div class="flex flex-col">
-                    <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kuota Mahasiswa</dt>
-                    <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">12 Mahasiswa</dd>
-                  </div>
-                  <div class="flex flex-col">
-                    <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Periode Praktik</dt>
-                    <dd class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Feb – Apr 2026</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <footer class="pt-gutter-sm border-t border-light-outline-variant">
-                <button type="button" onclick="openWahanaModal(&#39;Puskesmas Dinoyo&#39;, &#39;D3 Kebidanan&#39;, &#39;Puskesmas&#39;, &#39;Kota Malang&#39;, &#39;12 Mahasiswa&#39;, &#39;Februari – April 2026&#39;, &#39;Bdn. Siti Aminah, S.Tr.Keb. (0815-7789-2104)&#39;, &#39;Jl. Keramik No. 2, Lowokwaru, Malang&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-lg">Detail Wahana</span>
-                </button>
-              </footer>
-            </article>
-
-            <!-- Kartu 4 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-prodi="S1 Farmasi" data-jenis="Apotek" data-search="apotek kimia farma darmokali surabaya" class="wahana-card h-full bg-light-surface rounded-xl border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
-              <div class="flex flex-col gap-gutter-md">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">S1 Farmasi</span>
-                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-aktif" aria-hidden="true"></span>
-                    <span data-design-text-token="label-sm">MoU Aktif</span>
-                  </span>
-                </div>
-
-                <header class="flex flex-col gap-1">
-                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Apotek Kimia Farma Darmo</h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant inline-flex items-center gap-1" data-design-text-token="body-md">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
-                    <span>Kota Surabaya · Apotek</span>
-                  </p>
-                </header>
-
-                <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
-                  <div class="flex flex-col">
-                    <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kuota Mahasiswa</dt>
-                    <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">8 Mahasiswa</dd>
-                  </div>
-                  <div class="flex flex-col">
-                    <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Periode Praktik</dt>
-                    <dd class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Apr – Jun 2026</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <footer class="pt-gutter-sm border-t border-light-outline-variant">
-                <button type="button" onclick="openWahanaModal(&#39;Apotek Kimia Farma Darmo&#39;, &#39;S1 Farmasi&#39;, &#39;Apotek&#39;, &#39;Kota Surabaya&#39;, &#39;8 Mahasiswa&#39;, &#39;April – Juni 2026&#39;, &#39;apt. Rina Pratiwi, S.Farm. (0812-9012-3381)&#39;, &#39;Jl. Raya Darmo No. 2-4, Surabaya&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-lg">Detail Wahana</span>
-                </button>
-              </footer>
-            </article>
-
-            <!-- Kartu 5 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-prodi="D3 Kebidanan" data-jenis="Klinik" data-search="klinik pratama husada sidoarjo" class="wahana-card h-full bg-light-surface rounded-xl border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
-              <div class="flex flex-col gap-gutter-md">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">D3 Kebidanan</span>
-                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-aktif" aria-hidden="true"></span>
-                    <span data-design-text-token="label-sm">MoU Aktif</span>
-                  </span>
-                </div>
-
-                <header class="flex flex-col gap-1">
-                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Klinik Bersalin Husada</h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant inline-flex items-center gap-1" data-design-text-token="body-md">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
-                    <span>Kab. Sidoarjo · Klinik</span>
-                  </p>
-                </header>
-
-                <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
-                  <div class="flex flex-col">
-                    <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kuota Mahasiswa</dt>
-                    <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">10 Mahasiswa</dd>
-                  </div>
-                  <div class="flex flex-col">
-                    <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Periode Praktik</dt>
-                    <dd class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Mar – Mei 2026</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <footer class="pt-gutter-sm border-t border-light-outline-variant">
-                <button type="button" onclick="openWahanaModal(&#39;Klinik Bersalin Husada&#39;, &#39;D3 Kebidanan&#39;, &#39;Klinik&#39;, &#39;Kab. Sidoarjo&#39;, &#39;10 Mahasiswa&#39;, &#39;Maret – Mei 2026&#39;, &#39;Bdn. Nurul Hidayah, S.Keb. (0818-4421-0092)&#39;, &#39;Jl. Ahmad Yani No. 45, Sidoarjo&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-lg">Detail Wahana</span>
-                </button>
-              </footer>
-            </article>
-
-            <!-- Kartu 6 -->
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-prodi="S1 Keperawatan" data-jenis="Puskesmas" data-search="puskesmas jagir surabaya" class="wahana-card h-full bg-light-surface rounded-xl border border-light-outline-variant p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
-              <div class="flex flex-col gap-gutter-md">
-                <div class="flex items-center justify-between gap-gutter-sm">
-                  <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">S1 Keperawatan</span>
-                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">
-                    <span class="w-2 h-2 rounded-full bg-emerald-aktif" aria-hidden="true"></span>
-                    <span data-design-text-token="label-sm">MoU Aktif</span>
-                  </span>
-                </div>
-
-                <header class="flex flex-col gap-1">
-                  <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Puskesmas Jagir</h3>
-                  <p class="font-body text-body-md text-light-on-surface-variant inline-flex items-center gap-1" data-design-text-token="body-md">
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
-                    <span>Kota Surabaya · Puskesmas</span>
-                  </p>
-                </header>
-
-                <dl class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
-                  <div class="flex flex-col">
-                    <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kuota Mahasiswa</dt>
-                    <dd class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">16 Mahasiswa</dd>
-                  </div>
-                  <div class="flex flex-col">
-                    <dt class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Periode Praktik</dt>
-                    <dd class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">Feb – Apr 2026</dd>
-                  </div>
-                </dl>
-              </div>
-
-              <footer class="pt-gutter-sm border-t border-light-outline-variant">
-                <button type="button" onclick="openWahanaModal(&#39;Puskesmas Jagir&#39;, &#39;S1 Keperawatan&#39;, &#39;Puskesmas&#39;, &#39;Kota Surabaya&#39;, &#39;16 Mahasiswa&#39;, &#39;Februari – April 2026&#39;, &#39;Ns. Bambang Santoso, S.Kep. (0812-6670-1123)&#39;, &#39;Jl. Bendul Merisi No. 1, Wonocolo, Surabaya&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">
-                  <span data-design-text-token="label-lg">Detail Wahana</span>
-                </button>
-              </footer>
-            </article>
+                <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                  <button
+                    type="button"
+                    data-nama="{{ $site->name }}"
+                    data-prodi="{{ $site->study_program }}"
+                    data-jenis="{{ $site->facility_type }}"
+                    data-kota="{{ $site->city }}"
+                    data-kuota="{{ $site->quota }} Mahasiswa"
+                    data-periode="{{ $site->period_full }}"
+                    data-ci="{{ $site->ci_contact }}"
+                    data-alamat="{{ $site->address }}"
+                    onclick="openWahanaModal(this.dataset.nama, this.dataset.prodi, this.dataset.jenis, this.dataset.kota, this.dataset.kuota, this.dataset.periode, this.dataset.ci, this.dataset.alamat)"
+                    class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-95 transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-lg">Detail Wahana</span>
+                  </button>
+                </footer>
+              </article>
+            @endforeach
           </div>
 
-          <div id="wahana-empty" class="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-xl text-center" hidden>
+          <div id="wahana-empty" class="bg-light-surface rounded-xl border border-light-outline-variant p-gutter-xl text-center" {{ $practiceSites->isEmpty() ? '' : 'hidden' }}>
             <p class="font-title text-title-md text-light-on-surface mb-1" data-design-text-token="title-md">Tidak ada wahana yang sesuai</p>
             <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ubah kata kunci pencarian atau pilih filter program studi lainnya.</p>
           </div>
