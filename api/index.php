@@ -1,10 +1,5 @@
 <?php
 
-use Illuminate\Contracts\Console\Kernel as ConsoleKernel;
-use Illuminate\Contracts\Http\Kernel as HttpKernel;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Schema;
-
 /*
 |--------------------------------------------------------------------------
 | Vercel Serverless Entry Point
@@ -22,8 +17,6 @@ error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 
 // CWD bawaan launcher vercel-php adalah /var/task/php, bukan root proyek.
 chdir(dirname(__DIR__));
-
-define('LARAVEL_START', microtime(true));
 
 $setEnv = static function (string $key, string $value, bool $force = true): void {
     if (! $force) {
@@ -85,7 +78,6 @@ $setEnv('QUEUE_CONNECTION', 'sync', false);
 |--------------------------------------------------------------------------
 */
 $connection = getenv('DB_CONNECTION');
-$usingTmpSqlite = false;
 
 if ($connection === false || $connection === '' || $connection === 'sqlite') {
     $tmpDb = $tmpStorage.'/database.sqlite';
@@ -108,46 +100,7 @@ if ($connection === false || $connection === '' || $connection === 'sqlite') {
 
     $setEnv('DB_CONNECTION', 'sqlite');
     $setEnv('DB_DATABASE', $tmpDb);
-    $usingTmpSqlite = true;
 }
 
-/*
-|--------------------------------------------------------------------------
-| Register The Auto Loader & Bootstrap Laravel
-|--------------------------------------------------------------------------
-*/
-require __DIR__.'/../vendor/autoload.php';
-
-$app = require_once __DIR__.'/../bootstrap/app.php';
-
-/*
-|--------------------------------------------------------------------------
-| Pastikan tabel & akun admin ada (auto migrate + seed bila belum ada)
-|--------------------------------------------------------------------------
-*/
-if ($usingTmpSqlite) {
-    try {
-        $console = $app->make(ConsoleKernel::class);
-        $console->bootstrap();
-
-        if (! Schema::hasTable('users') || ! Schema::hasTable('practice_sites')) {
-            $console->call('migrate', ['--force' => true]);
-            $console->call('db:seed', ['--force' => true]);
-        }
-    } catch (Throwable $e) {
-        error_log('[vercel] Database initialization failed: '.$e->getMessage());
-    }
-}
-
-/*
-|--------------------------------------------------------------------------
-| Run The Application
-|--------------------------------------------------------------------------
-*/
-$kernel = $app->make(HttpKernel::class);
-
-$response = $kernel->handle(
-    $request = Request::capture()
-)->send();
-
-$kernel->terminate($request, $response);
+// Jalankan front controller Laravel standar (bootstrap HTTP penuh, tanpa ConsoleKernel).
+require __DIR__.'/../public/index.php';

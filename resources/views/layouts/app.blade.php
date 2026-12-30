@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="@yield('meta_description', 'STIKES Nusantara Medika - Sekolah Tinggi Ilmu Kesehatan yang mencetak tenaga kesehatan profesional dan siap praktik.')">
-  <title>@yield('title', 'Beranda') — {{ config('app.name', 'STIKES Nusantara Medika') }}</title>
+  <title>@yield('title', 'Beranda') &mdash; {{ config('app.name', 'STIKES Nusantara Medika') }}</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" data-stitch-original-src="cc8d48483de526ff===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
