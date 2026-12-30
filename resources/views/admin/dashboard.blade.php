@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Dashboard Admin')
 @section('meta_description', 'Dashboard admin STIKES Nusantara Medika.')
@@ -14,18 +14,11 @@
           Selamat datang, <span class="font-semibold text-light-on-surface">{{ optional(Auth::user())->name ?? 'Admin' }}</span>. Kelola informasi lahan praktik STIKES Nusantara Medika.
         </p>
       </div>
-      <div class="flex items-center gap-gutter-sm">
-        <a href="{{ route('home') }}" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
-          <span data-design-text-token="label-lg">Lihat Website</span>
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <a href="{{ route('home') }}#lahan-praktik" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+          <span data-design-text-token="label-lg">Lihat Tampilan Lahan Praktik</span>
         </a>
-        <form method="POST" action="{{ route('logout') }}">
-          @csrf
-          <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:opacity-95 transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
-            <span data-design-text-token="label-lg">Logout</span>
-          </button>
-        </form>
       </div>
     </div>
   </div>

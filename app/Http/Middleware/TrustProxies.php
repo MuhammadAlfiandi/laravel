@@ -27,4 +27,15 @@ class TrustProxies extends Middleware
         Request::HEADER_X_FORWARDED_PORT |
         Request::HEADER_X_FORWARDED_PROTO |
         Request::HEADER_X_FORWARDED_AWS_ELB;
+
+    /**
+     * Vercel serverless tidak selalu mengisi REMOTE_ADDR. Symfony IpUtils
+     * melempar TypeError bila trusted proxy berisi null, yang memicu 500.
+     */
+    protected function setTrustedProxyIpAddressesToTheCallingIp(Request $request)
+    {
+        $ip = $request->server->get('REMOTE_ADDR') ?: '127.0.0.1';
+
+        $request->setTrustedProxies([$ip], $this->getTrustedHeaderNames());
+    }
 }

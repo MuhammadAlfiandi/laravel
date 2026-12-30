@@ -16,10 +16,10 @@
         <div class="md:col-span-3 flex flex-col gap-gutter-sm">
           <h3 class="font-title text-title-md text-light-inverse-on-surface" data-design-text-token="title-md">Tautan Cepat</h3>
           <ul class="flex flex-col gap-2 font-body text-body-md text-light-outline-variant">
-            <li><a href="#profil" class="hover:text-light-inverse-on-surface" data-design-text-token="body-md">Profil &amp; Visi Misi</a></li>
-            <li><a href="#program-studi" class="hover:text-light-inverse-on-surface" data-design-text-token="body-md">Program Studi</a></li>
-            <li><a href="#lahan-praktik" class="hover:text-light-inverse-on-surface" data-design-text-token="body-md">Info Lahan Praktik</a></li>
-            <li><a href="#fasilitas" class="hover:text-light-inverse-on-surface" data-design-text-token="body-md">Fasilitas Kampus</a></li>
+            <li><a href="{{ route('home') }}#profil" class="hover:text-light-inverse-on-surface" data-design-text-token="body-md">Profil &amp; Visi Misi</a></li>
+            <li><a href="{{ route('home') }}#program-studi" class="hover:text-light-inverse-on-surface" data-design-text-token="body-md">Program Studi</a></li>
+            <li><a href="{{ route('home') }}#lahan-praktik" class="hover:text-light-inverse-on-surface" data-design-text-token="body-md">Info Lahan Praktik</a></li>
+            <li><a href="{{ route('home') }}#fasilitas" class="hover:text-light-inverse-on-surface" data-design-text-token="body-md">Fasilitas Kampus</a></li>
           </ul>
         </div>
 

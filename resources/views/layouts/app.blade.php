@@ -128,16 +128,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-screen flex flex-col">
-    @include('partials.navbar')
+    @section('navbar')
+      @include('partials.navbar')
+    @show
 
     <main class="flex-1">
       @yield('content')
     </main>
 
-    @include('partials.footer')
+    @section('footer')
+      @include('partials.footer')
+    @show
   </div>
 
-  @include('partials.wahana-modal')
+  @if (request()->routeIs('home'))
+    @include('partials.wahana-modal')
+  @endif
 
   <script src="{{ asset('js/landing.js') }}"></script>
   @stack('scripts')

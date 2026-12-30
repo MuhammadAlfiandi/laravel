@@ -4,7 +4,7 @@
 @section('meta_description', 'Halaman login admin STIKES Nusantara Medika.')
 
 @section('content')
-<section class="min-h-[calc(100vh-5rem)] bg-light-surface-container-low py-12 md:py-section flex items-center">
+<section class="bg-light-surface-container-low py-12 md:py-20 flex items-center">
   <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl w-full">
     <div class="max-w-md mx-auto">
       <div class="bg-light-surface border border-light-outline-variant rounded-xl shadow-sm p-gutter-lg md:p-8">
