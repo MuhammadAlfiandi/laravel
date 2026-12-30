@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PracticeSite;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 use Throwable;
@@ -21,7 +22,7 @@ class HomeController extends Controller
                 $practiceSites = PracticeSite::orderBy('id')->get();
             }
         } catch (Throwable $e) {
-            report($e);
+            Log::warning('Beranda gagal memuat data: '.$e->getMessage());
         }
 
         return view('home', compact('practiceSites'));

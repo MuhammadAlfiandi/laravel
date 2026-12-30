@@ -11,11 +11,13 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $adminEmail = env('ADMIN_EMAIL', 'admin@stikesnusantara.ac.id');
+
         User::updateOrCreate(
-            ['email' => 'admin@stikesnusantara.ac.id'],
+            ['email' => $adminEmail],
             [
-                'name' => 'admin',
-                'password' => Hash::make('admin123'),
+                'name' => env('ADMIN_NAME', 'admin'),
+                'password' => Hash::make(env('ADMIN_PASSWORD', 'admin123')),
                 'email_verified_at' => now(),
             ]
         );

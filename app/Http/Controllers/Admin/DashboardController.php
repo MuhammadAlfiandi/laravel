@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\PracticeSite;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 use Throwable;
@@ -39,7 +40,7 @@ class DashboardController extends Controller
                 $dbWarning = 'Tabel practice_sites belum ada. Jalankan migration dan seeder.';
             }
         } catch (Throwable $e) {
-            report($e);
+            Log::warning('Dashboard admin gagal memuat data: '.$e->getMessage());
             $dbWarning = 'Data lahan praktik belum bisa dimuat. Pastikan migration database sudah dijalankan.';
         }
 

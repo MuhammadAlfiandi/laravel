@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Throwable;
 
 class LoginController extends Controller
 {
@@ -39,10 +40,18 @@ class LoginController extends Controller
         $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'name';
         $remember = $request->boolean('remember');
 
-        if (Auth::attempt([$field => $login, 'password' => $credentials['password']], $remember)) {
-            $request->session()->regenerate();
+        try {
+            if (Auth::attempt([$field => $login, 'password' => $credentials['password']], $remember)) {
+                $request->session()->regenerate();
 
-            return redirect()->intended(route('admin.dashboard'));
+                return redirect()->intended(route('admin.dashboard'));
+            }
+        } catch (Throwable $e) {
+            report($e);
+
+            return back()
+                ->withErrors(['login' => 'Layanan login belum siap. Silakan coba beberapa saat lagi.'])
+                ->onlyInput('login');
         }
 
         return back()
