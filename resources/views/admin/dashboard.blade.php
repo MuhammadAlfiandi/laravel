@@ -39,7 +39,7 @@
         <div class="flex items-start justify-between gap-3">
           <div>
             <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wide" data-design-text-token="label-sm">Total Wahana</p>
-            <p class="font-headline text-headline-lg text-light-on-surface mt-2" data-design-text-token="headline-lg">{{ $stats['totalWahana'] }}</p>
+            <p class="font-headline text-headline-lg text-light-on-surface mt-2" data-design-text-token="headline-lg">{{ $stats['totalWahana'] ?? 0 }}</p>
           </div>
           <div class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_hospital</span>
@@ -50,7 +50,7 @@
         <div class="flex items-start justify-between gap-3">
           <div>
             <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wide" data-design-text-token="label-sm">MoU Aktif</p>
-            <p class="font-headline text-headline-lg text-light-on-surface mt-2" data-design-text-token="headline-lg">{{ $stats['totalMouAktif'] }}</p>
+            <p class="font-headline text-headline-lg text-light-on-surface mt-2" data-design-text-token="headline-lg">{{ $stats['totalMouAktif'] ?? 0 }}</p>
           </div>
           <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
@@ -61,7 +61,7 @@
         <div class="flex items-start justify-between gap-3">
           <div>
             <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wide" data-design-text-token="label-sm">Program Studi</p>
-            <p class="font-headline text-headline-lg text-light-on-surface mt-2" data-design-text-token="headline-lg">{{ $stats['totalProdi'] }}</p>
+            <p class="font-headline text-headline-lg text-light-on-surface mt-2" data-design-text-token="headline-lg">{{ $stats['totalProdi'] ?? 0 }}</p>
           </div>
           <div class="w-10 h-10 rounded-md bg-light-surface-container-high text-light-on-surface flex items-center justify-center">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
@@ -72,7 +72,7 @@
         <div class="flex items-start justify-between gap-3">
           <div>
             <p class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wide" data-design-text-token="label-sm">Kota/Kabupaten</p>
-            <p class="font-headline text-headline-lg text-light-on-surface mt-2" data-design-text-token="headline-lg">{{ $stats['totalKota'] }}</p>
+            <p class="font-headline text-headline-lg text-light-on-surface mt-2" data-design-text-token="headline-lg">{{ $stats['totalKota'] ?? 0 }}</p>
           </div>
           <div class="w-10 h-10 rounded-md bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
             <span class="material-symbols-outlined text-[20px]" aria-hidden="true">location_city</span>
@@ -97,7 +97,7 @@
           <h2 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Data Lahan Praktik</h2>
           <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Daftar wahana praktik klinik yang tampil di halaman beranda.</p>
         </div>
-        <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">{{ $practiceSites->count() }} data</span>
+        <span class="inline-flex items-center self-start px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">{{ collect($practiceSites ?? [])->count() }} data</span>
       </div>
 
       <div class="overflow-x-auto">
@@ -114,7 +114,7 @@
             </tr>
           </thead>
           <tbody class="divide-y divide-light-outline-variant">
-            @forelse ($practiceSites as $site)
+            @forelse (collect($practiceSites ?? []) as $site)
               <tr class="hover:bg-light-surface-container-low/70">
                 <td class="px-gutter-lg py-4">
                   <p class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">{{ $site->name }}</p>
