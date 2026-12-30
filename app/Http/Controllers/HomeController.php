@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\PracticeSite;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
+use Throwable;
 
 class HomeController extends Controller
 {
@@ -12,7 +14,15 @@ class HomeController extends Controller
      */
     public function index(): View
     {
-        $practiceSites = PracticeSite::orderBy('id')->get();
+        $practiceSites = collect();
+
+        try {
+            if (Schema::hasTable('practice_sites')) {
+                $practiceSites = PracticeSite::orderBy('id')->get();
+            }
+        } catch (Throwable $e) {
+            report($e);
+        }
 
         return view('home', compact('practiceSites'));
     }

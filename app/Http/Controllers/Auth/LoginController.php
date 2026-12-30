@@ -28,25 +28,26 @@ class LoginController extends Controller
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
-            'email' => ['required', 'email'],
+            'login' => ['required', 'string'],
             'password' => ['required', 'string'],
         ], [
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid.',
+            'login.required' => 'Nama login wajib diisi.',
             'password.required' => 'Password wajib diisi.',
         ]);
 
+        $login = trim((string) $credentials['login']);
+        $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'name';
         $remember = $request->boolean('remember');
 
-        if (Auth::attempt($credentials, $remember)) {
+        if (Auth::attempt([$field => $login, 'password' => $credentials['password']], $remember)) {
             $request->session()->regenerate();
 
             return redirect()->intended(route('admin.dashboard'));
         }
 
         return back()
-            ->withErrors(['email' => 'Email atau password tidak sesuai.'])
-            ->onlyInput('email');
+            ->withErrors(['login' => 'Nama login atau password tidak sesuai.'])
+            ->onlyInput('login');
     }
 
     /**

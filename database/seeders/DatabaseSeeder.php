@@ -14,8 +14,8 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@stikesnusantara.ac.id'],
             [
-                'name' => 'Administrator',
-                'password' => Hash::make('password'),
+                'name' => 'admin',
+                'password' => Hash::make('admin123'),
                 'email_verified_at' => now(),
             ]
         );

@@ -81,6 +81,15 @@
       </div>
     </div>
 
+    @if (!empty($dbWarning))
+      <div class="mb-6 rounded-md border border-light-tertiary/20 bg-light-tertiary-container px-4 py-3 text-light-on-tertiary-container" role="alert">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-[20px] mt-0.5" aria-hidden="true">warning</span>
+          <p class="font-body text-body-md" data-design-text-token="body-md">{{ $dbWarning }}</p>
+        </div>
+      </div>
+    @endif
+
     <!-- Table -->
     <div class="bg-light-surface border border-light-outline-variant rounded-xl shadow-sm overflow-hidden">
       <div class="px-gutter-lg py-5 border-b border-light-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
